@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@bitbaum/chatkit/styles.css";
 import "./globals.css";
 // Space Grotesk — a sharp grotesk for the wordmark and headings. Reads as
 // forensic / technical, far better suited to the concept than Arial.

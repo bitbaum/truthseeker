@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { DictationField } from "@bitbaum/chatkit/react";
 import type { AnalysisResult } from "@/lib/analysis";
 import { CLAIM_TYPES, CLAIM_TYPE_ORDER } from "@/lib/claim-types";
 import { capturePaste, pasteFor, NO_PASTE } from "@/lib/pasted-body";
@@ -199,17 +200,18 @@ function PasteTextFallback({
   onChange: (v: string) => void;
   onSubmit: (e: React.FormEvent) => void;
 }) {
+  const formRef = useRef<HTMLFormElement>(null);
   return (
-    <form onSubmit={onSubmit} className="mt-4 space-y-2.5">
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-muted">
-        Or paste the article text directly
-      </p>
-      <textarea
+    <form ref={formRef} onSubmit={onSubmit} className="mt-4 space-y-2.5">
+      <DictationField
+        label="Or paste the article text directly"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onValueChange={onChange}
+        onSubmit={() => {
+          if (value.trim()) formRef.current?.requestSubmit();
+        }}
         placeholder="Paste the article body here — copy it from a logged-in browser tab if the site blocked the fetch."
         rows={8}
-        className="w-full rounded-card border border-border bg-surface px-4 py-3 font-mono text-xs text-text placeholder-text-muted shadow-card transition-colors focus:border-brand focus:outline-none"
       />
       <button
         type="submit"

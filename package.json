@@ -21,7 +21,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@bitbaum/ai-kit": "^1.30.0",
+    "@bitbaum/ai-kit": "^1.31.0",
     "@bitbaum/chatkit": "^0.44.0",
     "@bitbaum/design-tokens": "^1.7.1",
     "entities": "^8.1.0",

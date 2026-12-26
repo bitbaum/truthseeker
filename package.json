@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@bitbaum/ai-kit": "^1.43.0",
-    "@bitbaum/chatkit": "^0.64.0",
+    "@bitbaum/chatkit": "^0.67.0",
     "@bitbaum/design-tokens": "^1.9.2",
     "entities": "^8.1.0",
     "limitkit": "^0.2.1",
